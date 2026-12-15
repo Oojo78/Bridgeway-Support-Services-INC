@@ -1,0 +1,19 @@
+// =============================================================
+// Breakpoint mixins — the site is mobile-first, so styles written
+// outside a mixin apply to phones, and these layer on top.
+//
+// Usage:
+//   .card { padding: 1rem;
+//     @include tablet  { padding: 2rem; }
+//     @include desktop { padding: 3rem; }
+//   }
+// =============================================================
+@use 'variables' as *;
+
+@mixin tablet {
+  @media (min-width: $bp-tablet) { @content; }
+}
+
+@mixin desktop {
+  @media (min-width: $bp-desktop) { @content; }
+}

@@ -1,0 +1,23 @@
+# Netlify configuration — https://docs.netlify.com/configure-builds/file-based-configuration/
+
+[build]
+  # Serve the project folder as-is, after compiling the SCSS.
+  publish = "."
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Cache images in visitors' browsers for a week.
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# Basic security headers.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"

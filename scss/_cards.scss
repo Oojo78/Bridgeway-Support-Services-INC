@@ -1,0 +1,124 @@
+// =============================================================
+// Cards — values (CARE), services and team members
+// =============================================================
+@use 'variables' as *;
+@use 'responsive' as *;
+
+// The grid that holds any set of cards
+.card-grid {
+  display: grid;
+  gap: $space-lg;
+  list-style: none;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include desktop {
+    grid-template-columns: repeat(3, 1fr);
+
+    &--four {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: $space-lg;
+  background: $color-white;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+  transition: transform $transition, box-shadow $transition;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-lg;
+  }
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin-bottom: $space-md;
+    border-radius: 50%;
+    background: $color-sage;
+    color: $color-primary;
+    font-size: 1.4rem;
+  }
+
+  &__title {
+    margin-bottom: $space-xs;
+  }
+
+  &__text {
+    flex-grow: 1; // pushes the "Learn more" link to the bottom of every card
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-xs;
+    margin-top: $space-md;
+    color: $color-accent-dark;
+    font-weight: 600;
+    text-decoration: none;
+
+    i {
+      transition: transform $transition;
+    }
+
+    &:hover i {
+      transform: translateX(4px);
+    }
+  }
+
+  // ---------- CARE value cards ----------
+
+  &--value {
+    text-align: center;
+    border-top: 4px solid $color-accent;
+  }
+
+  &__letter {
+    display: block;
+    font-family: $font-heading;
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1;
+    color: $color-accent-dark;
+  }
+
+  // ---------- Team cards ----------
+
+  &--team {
+    align-items: center;
+    text-align: center;
+  }
+
+  // Initials circle — swap for <img class="card__avatar"> once you have photos
+  &__avatar {
+    display: grid;
+    place-items: center;
+    width: 7rem;
+    height: 7rem;
+    margin-bottom: $space-md;
+    border-radius: 50%;
+    background: $color-primary-light;
+    color: $color-white;
+    font-family: $font-heading;
+    font-size: 2rem;
+    object-fit: cover;
+  }
+
+  &__role {
+    margin-bottom: $space-sm;
+    color: $color-accent-dark;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+}

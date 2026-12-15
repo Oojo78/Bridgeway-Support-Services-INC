@@ -1,0 +1,145 @@
+// =============================================================
+// Typography, base elements, layout helpers and buttons
+// =============================================================
+@use 'variables' as *;
+@use 'responsive' as *;
+
+body {
+  font-family: $font-body;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: $color-text;
+  background: $color-white;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: $font-heading;
+  line-height: 1.25;
+  color: $color-primary;
+  font-weight: 700;
+}
+
+// clamp(min, preferred, max) makes headings scale smoothly with screen width
+h1 { font-size: clamp(2.25rem, 5vw + 1rem, 3.75rem); }
+h2 { font-size: clamp(1.75rem, 2.5vw + 1rem, 2.5rem); }
+h3 { font-size: 1.375rem; }
+
+p + p {
+  margin-top: $space-sm;
+}
+
+a {
+  color: $color-primary-light;
+  text-underline-offset: 3px;
+  transition: color $transition;
+
+  &:hover {
+    color: $color-accent-dark;
+  }
+}
+
+// Stop the sticky header covering things you jump to with #links
+[id] {
+  scroll-margin-top: 6rem;
+}
+
+// One clear focus ring for every interactive element (keyboard users)
+:focus-visible {
+  outline: 3px solid $color-accent;
+  outline-offset: 3px;
+  border-radius: $radius-sm;
+}
+
+// ---------- Layout helpers ----------
+
+.container {
+  width: 100%;
+  max-width: $container-max;
+  margin-inline: auto;
+  padding-inline: $space-sm;
+
+  @include tablet {
+    padding-inline: $space-lg;
+  }
+}
+
+// Hidden visually but still read by screen readers
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+// First thing keyboard users reach — jumps past the navigation
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: $space-sm;
+  z-index: 1000;
+  padding: $space-xs $space-sm;
+  background: $color-primary;
+  color: $color-white;
+  border-radius: $radius-sm;
+
+  &:focus {
+    top: $space-sm;
+    color: $color-white;
+  }
+}
+
+// ---------- Buttons ----------
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-xs;
+  padding: 0.85rem 1.75rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background $transition, color $transition, transform $transition;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &--primary {
+    background: $color-accent-dark;
+    color: $color-white;
+
+    &:hover {
+      background: $color-primary;
+      color: $color-white;
+    }
+  }
+
+  &--light {
+    background: $color-white;
+    color: $color-primary;
+
+    &:hover {
+      background: $color-cream;
+      color: $color-primary;
+    }
+  }
+}
+
+// ---------- Scroll reveal (only when JS is running) ----------
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+
+  &.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
