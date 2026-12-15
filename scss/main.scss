@@ -1,0 +1,18 @@
+// =============================================================
+// Bridgeway Support Services — main stylesheet (entry point)
+//
+// This file only pulls the partials together. Each partial is one
+// component, so to change e.g. the footer, open _footer.scss.
+//
+//   npm run sass   → watch and recompile while you work
+//   npm run build  → one-off minified build into css/main.css
+// =============================================================
+
+@use 'reset';
+@use 'typography';
+@use 'header';
+@use 'hero';
+@use 'sections';
+@use 'cards';
+@use 'forms';
+@use 'footer';

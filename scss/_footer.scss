@@ -1,0 +1,83 @@
+// =============================================================
+// Footer — three columns + copyright line
+// =============================================================
+@use 'variables' as *;
+@use 'responsive' as *;
+
+.site-footer {
+  padding-top: $space-2xl;
+  background: $color-primary-dark;
+  color: $color-cream;
+
+  &__grid {
+    display: grid;
+    gap: $space-xl;
+
+    @include tablet {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include desktop {
+      grid-template-columns: 1.4fr 1fr 1.2fr;
+    }
+  }
+
+  &__logo {
+    width: auto;
+    height: 88px;
+    margin-bottom: $space-sm;
+    padding: $space-xs;
+    background: $color-white;
+    border-radius: $radius-md;
+  }
+
+  &__about {
+    margin-bottom: $space-md;
+  }
+
+  &__heading {
+    margin-bottom: $space-md;
+    color: $color-white;
+    font-size: 1.25rem;
+  }
+
+  &__list {
+    display: grid;
+    gap: $space-xs;
+    list-style: none;
+  }
+
+  &__link {
+    color: $color-cream;
+    text-decoration: none;
+
+    &:hover {
+      color: $color-white;
+      text-decoration: underline;
+    }
+  }
+
+  &__contact-item {
+    display: flex;
+    gap: $space-sm;
+
+    i {
+      width: 1.25rem;
+      margin-top: 0.35rem;
+      color: $color-accent;
+      text-align: center;
+    }
+  }
+
+  &__hours {
+    margin-top: $space-md;
+  }
+
+  &__bottom {
+    margin-top: $space-2xl;
+    padding-block: $space-md;
+    border-top: 1px solid rgba(245, 239, 230, 0.2);
+    font-size: 0.875rem;
+    text-align: center;
+  }
+}

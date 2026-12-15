@@ -1,0 +1,13 @@
+{
+  "name": "bridgeway-support-services",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Marketing website for Bridgeway Support Services INC — static HTML, SCSS and vanilla JavaScript.",
+  "scripts": {
+    "sass": "sass --watch scss/main.scss:css/main.css",
+    "build": "sass scss/main.scss:css/main.css --style=compressed --no-source-map"
+  },
+  "devDependencies": {
+    "sass": "^1.83.0"
+  }
+}

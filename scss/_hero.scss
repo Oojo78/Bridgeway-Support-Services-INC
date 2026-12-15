@@ -1,0 +1,73 @@
+// =============================================================
+// Hero (home page) and page banners (inner pages)
+// =============================================================
+@use 'variables' as *;
+@use 'responsive' as *;
+
+// Both use a photo with a dark green overlay so white text stays readable.
+.hero,
+.page-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: $color-white;
+  background-color: $color-primary;
+  background-size: cover;
+  background-position: center;
+  isolation: isolate;
+
+  // The overlay sits between the photo and the text
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(100deg, rgba(31, 58, 14, 0.88) 0%, rgba(31, 58, 14, 0.55) 60%, rgba(31, 58, 14, 0.3) 100%);
+  }
+
+  h1 {
+    color: $color-white;
+  }
+}
+
+.hero {
+  min-height: min(75vh, 44rem); // tall, but never huge on very tall screens
+  padding-block: $space-2xl;
+  background-image: url('../img/hero-tipi-landscape.jpg');
+
+  &__content {
+    max-width: 38rem;
+  }
+
+  &__eyebrow {
+    margin-bottom: $space-sm;
+    color: $color-sage;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  &__subheading {
+    margin-block: $space-md $space-lg;
+    font-size: 1.25rem;
+    color: $color-cream;
+  }
+}
+
+.page-banner {
+  min-height: 18rem;
+  padding-block: $space-xl;
+
+  // One modifier per page, so each banner gets its own photo
+  &--about    { background-image: url('../img/banner-pow-wow-dance.jpg'); }
+  &--programs { background-image: url('../img/image-asset.webp'); }
+  &--contact  { background-image: url('../img/community-drummers.jpg'); }
+
+  &__intro {
+    max-width: 36rem;
+    margin-top: $space-sm;
+    font-size: 1.125rem;
+    color: $color-cream;
+  }
+}

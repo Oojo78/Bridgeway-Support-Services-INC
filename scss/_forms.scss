@@ -1,0 +1,86 @@
+// =============================================================
+// Contact form
+// =============================================================
+@use 'variables' as *;
+@use 'responsive' as *;
+
+.form {
+  display: grid;
+  gap: $space-md;
+  padding: $space-lg;
+  background: $color-white;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-md;
+
+  @include tablet {
+    grid-template-columns: 1fr 1fr;
+    padding: $space-xl;
+  }
+
+  &__title,
+  &__note,
+  &__group--full,
+  &__submit,
+  &__status {
+    @include tablet {
+      grid-column: 1 / -1; // span both columns
+    }
+  }
+
+  &__note {
+    color: $color-muted;
+    font-size: 0.9rem;
+  }
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  &__label {
+    font-weight: 600;
+  }
+
+  &__required {
+    color: $color-error;
+  }
+
+  &__input {
+    width: 100%;
+    padding: 0.75rem $space-sm;
+    background: $color-white;
+    border: 1px solid #8A8478; // darker than $color-border so the box edge passes 3:1
+    border-radius: $radius-md;
+    transition: border-color $transition, box-shadow $transition;
+
+    &:focus {
+      border-color: $color-primary-light;
+      box-shadow: 0 0 0 3px rgba(74, 124, 44, 0.25);
+      outline: none;
+    }
+
+    &[aria-invalid='true'] {
+      border-color: $color-error;
+    }
+  }
+
+  textarea.form__input {
+    min-height: 10rem;
+    resize: vertical;
+  }
+
+  &__error {
+    color: $color-error;
+    font-size: 0.875rem;
+  }
+
+  &__submit {
+    justify-self: start;
+  }
+
+  // Bot trap — real visitors never see or fill this field
+  &__honeypot {
+    display: none;
+  }
+}

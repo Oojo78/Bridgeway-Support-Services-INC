@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Bridgeway Support Services</title>
+  <meta name="description" content="Contact Bridgeway Support Services in Edmonton, Alberta. Call (780) 123-4567, email us or send a message to ask a question or make a referral.">
+
+  <!-- Open Graph: controls how the page looks when shared on social media.
+       [REPLACE] swap the image path for a full URL (https://yourdomain.ca/img/...) once the site is live. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bridgeway Support Services">
+  <meta property="og:title" content="Contact Bridgeway Support Services">
+  <meta property="og:description" content="Questions or referrals? Call, email or send us a message.">
+  <meta property="og:image" content="img/community-drummers.jpg">
+
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/main.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============ HEADER ============ -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <div class="topbar__contact">
+        <a class="topbar__link" href="tel:+17801234567"><i class="fa-solid fa-phone" aria-hidden="true"></i>(780) 123-4567</a>
+        <a class="topbar__link" href="mailto:bridgewaysupportservices@aol.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i>bridgewaysupportservices@aol.com</a>
+      </div>
+      <div class="social">
+        <a class="social__link" href="https://facebook.com/yourpage" target="_blank" rel="noopener" aria-label="Facebook (opens in a new tab)"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+        <a class="social__link" href="https://instagram.com/yourpage" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+        <a class="social__link" href="https://linkedin.com/company/yourpage" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <img class="brand__logo" src="img/logo.png" alt="" width="204" height="220">
+        <span>
+          <span class="brand__name">Bridgeway Support Services</span>
+          <span class="brand__tagline">Support. Dignity. Community.</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html">Home</a></li>
+          <li><a class="nav__link" href="about.html">About</a></li>
+          <li><a class="nav__link" href="programs.html">Programs</a></li>
+          <li><a class="nav__link" href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ PAGE BANNER ============ -->
+    <section class="page-banner page-banner--contact" aria-labelledby="page-title">
+      <div class="container">
+        <h1 id="page-title">Contact Us</h1>
+        <p class="page-banner__intro">Questions, referrals or just want to talk? We'd love to hear from you.</p>
+      </div>
+    </section>
+
+    <!-- ============ FORM + DETAILS ============ -->
+    <section class="section section--cream" aria-label="Contact form and details">
+      <div class="container contact-layout">
+
+        <!-- data-netlify="true" lets Netlify collect submissions with no server code.
+             Messages appear in your Netlify dashboard under Forms. -->
+        <form class="form js-contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <h2 class="form__title">Send us a message</h2>
+          <p class="form__note">Fields marked <span class="form__required" aria-hidden="true">*</span> are required. We reply within two business days.</p>
+
+          <input type="hidden" name="form-name" value="contact">
+          <p class="form__honeypot">
+            <label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+          </p>
+
+          <div class="form__group">
+            <label class="form__label" for="name">Name <span class="form__required" aria-hidden="true">*</span></label>
+            <input class="form__input" type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+            <p class="form__error" id="name-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form__group">
+            <label class="form__label" for="email">Email <span class="form__required" aria-hidden="true">*</span></label>
+            <input class="form__input" type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+            <p class="form__error" id="email-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form__group">
+            <label class="form__label" for="phone">Phone</label>
+            <input class="form__input" type="tel" id="phone" name="phone" autocomplete="tel">
+          </div>
+
+          <div class="form__group">
+            <label class="form__label" for="subject">Subject <span class="form__required" aria-hidden="true">*</span></label>
+            <select class="form__input" id="subject" name="subject" required aria-describedby="subject-error">
+              <option value="">Please choose…</option>
+              <option>General enquiry</option>
+              <option>Making a referral</option>
+              <option>Group homes</option>
+              <option>Family support</option>
+              <option>Careers &amp; volunteering</option>
+              <option>Partnerships</option>
+            </select>
+            <p class="form__error" id="subject-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form__group form__group--full">
+            <label class="form__label" for="message">Message <span class="form__required" aria-hidden="true">*</span></label>
+            <textarea class="form__input" id="message" name="message" required aria-describedby="message-error"></textarea>
+            <p class="form__error" id="message-error" aria-live="polite"></p>
+          </div>
+
+          <button class="btn btn--primary form__submit" type="submit">Send Message <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+        </form>
+
+        <aside class="contact-details" aria-labelledby="details-title">
+          <div>
+            <h2 id="details-title">Contact details</h2>
+            <ul class="contact-details__list">
+              <li class="contact-details__item"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Edmonton, Alberta, Canada<br>[REPLACE WITH STREET ADDRESS]</span></li>
+              <li class="contact-details__item"><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+17801234567">(780) 123-4567</a></li>
+              <li class="contact-details__item"><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:bridgewaysupportservices@aol.com">bridgewaysupportservices@aol.com</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>Office hours</h3>
+            <table class="hours">
+              <caption class="visually-hidden">Office hours</caption>
+              <tr><th scope="row">Monday – Friday</th><td>9:00 am – 5:00 pm</td></tr>
+              <tr><th scope="row">Saturday – Sunday</th><td>Closed</td></tr>
+              <tr><th scope="row">Group homes</th><td>Staffed 24/7</td></tr>
+            </table>
+          </div>
+
+          <!-- [REPLACE] Point the map at your street address: change "Edmonton,+AB" in the src below. -->
+          <iframe class="contact-details__map" src="https://www.google.com/maps?q=Edmonton,+AB&amp;output=embed" title="Map showing Bridgeway Support Services in Edmonton, Alberta" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="container">
+        <h2 class="cta__title" id="cta-title">Prefer to talk?</h2>
+        <p class="cta__text">Give us a call during office hours. If you or someone you know is in crisis, call 911 or the Hope for Wellness Help Line at 1-855-242-3310, available 24/7.</p>
+        <a class="btn btn--light" href="tel:+17801234567"><i class="fa-solid fa-phone" aria-hidden="true"></i> Call (780) 123-4567</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div>
+        <img class="site-footer__logo" src="img/logo.png" alt="Bridgeway Support Services" width="204" height="220" loading="lazy">
+        <p class="site-footer__about">Culturally grounded care for Indigenous children, youth and families in Edmonton and surrounding communities.</p>
+        <div class="social">
+          <a class="social__link" href="https://facebook.com/yourpage" target="_blank" rel="noopener" aria-label="Facebook (opens in a new tab)"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+          <a class="social__link" href="https://instagram.com/yourpage" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+          <a class="social__link" href="https://linkedin.com/company/yourpage" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <nav aria-label="Footer">
+        <h2 class="site-footer__heading">Quick Links</h2>
+        <ul class="site-footer__list">
+          <li><a class="site-footer__link" href="index.html">Home</a></li>
+          <li><a class="site-footer__link" href="about.html">About Us</a></li>
+          <li><a class="site-footer__link" href="programs.html">Our Programs</a></li>
+          <li><a class="site-footer__link" href="programs.html#how-to-refer">How to Refer</a></li>
+          <li><a class="site-footer__link" href="contact.html">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="site-footer__heading">Get in Touch</h2>
+        <ul class="site-footer__list">
+          <li class="site-footer__contact-item"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Edmonton, Alberta, Canada</li>
+          <li class="site-footer__contact-item"><i class="fa-solid fa-phone" aria-hidden="true"></i><a class="site-footer__link" href="tel:+17801234567">(780) 123-4567</a></li>
+          <li class="site-footer__contact-item"><i class="fa-solid fa-envelope" aria-hidden="true"></i><a class="site-footer__link" href="mailto:bridgewaysupportservices@aol.com">bridgewaysupportservices@aol.com</a></li>
+        </ul>
+        <table class="hours site-footer__hours">
+          <caption class="visually-hidden">Office hours</caption>
+          <tr><th scope="row">Mon – Fri</th><td>9:00 am – 5:00 pm</td></tr>
+          <tr><th scope="row">Sat – Sun</th><td>Closed</td></tr>
+          <tr><th scope="row">Group homes</th><td>24/7</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <div class="container">
+        <p>&copy; <span class="js-year">2026</span> Bridgeway Support Services INC. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

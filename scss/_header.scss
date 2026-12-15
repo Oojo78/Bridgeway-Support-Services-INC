@@ -1,0 +1,200 @@
+// =============================================================
+// Header — top contact bar + main bar with logo and navigation
+// =============================================================
+@use 'variables' as *;
+@use 'responsive' as *;
+
+// ---------- Top bar (phone, email, social) ----------
+
+.topbar {
+  background: $color-primary-dark;
+  color: $color-cream;
+  font-size: 0.875rem;
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: $space-xs $space-md;
+    padding-block: $space-xs;
+
+    @include tablet {
+      justify-content: space-between;
+    }
+  }
+
+  &__contact {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $space-xs $space-md;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-xs;
+    color: $color-cream;
+    text-decoration: none;
+
+    &:hover {
+      color: $color-white;
+      text-decoration: underline;
+    }
+
+    i {
+      color: $color-accent;
+    }
+  }
+}
+
+// Social icons are reused in the footer, so they are their own block
+.social {
+  display: flex;
+  gap: $space-xs;
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: $color-white;
+    text-decoration: none;
+    transition: background $transition, transform $transition;
+
+    &:hover {
+      background: $color-accent-dark;
+      color: $color-white;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+// ---------- Main bar ----------
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: $color-white;
+  box-shadow: $shadow-sm;
+
+  &__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: $space-xs;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  text-decoration: none;
+
+  &__logo {
+    width: auto;
+    height: 56px;
+
+    @include desktop {
+      height: 72px;
+    }
+  }
+
+  &__name {
+    display: block;
+    font-family: $font-heading;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: $color-primary;
+
+    @include tablet {
+      font-size: 1.25rem;
+    }
+  }
+
+  &__tagline {
+    display: block;
+    font-size: 0.8rem;
+    font-style: italic;
+    color: $color-muted;
+  }
+}
+
+// ---------- Navigation ----------
+
+// Hamburger button — only shown below the tablet breakpoint
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: $radius-sm;
+  color: $color-primary;
+  font-size: 1.5rem;
+
+  @include tablet {
+    display: none;
+  }
+}
+
+.nav {
+  // Mobile: a panel that drops down below the header
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: none;
+  background: $color-white;
+  box-shadow: $shadow-md;
+
+  &--open {
+    display: block;
+  }
+
+  @include tablet {
+    position: static;
+    display: block;
+    background: none;
+    box-shadow: none;
+  }
+
+  &__list {
+    list-style: none;
+    padding: $space-xs $space-sm $space-sm;
+
+    @include tablet {
+      display: flex;
+      gap: $space-xs;
+      padding: 0;
+    }
+  }
+
+  &__link {
+    display: block;
+    padding: 0.75rem $space-sm;
+    border-radius: $radius-sm;
+    color: $color-text;
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover {
+      background: $color-cream;
+      color: $color-primary;
+    }
+
+    // aria-current="page" marks the page you are on
+    &[aria-current='page'] {
+      color: $color-primary;
+      font-weight: 700;
+      box-shadow: inset 0 -3px 0 $color-accent;
+    }
+  }
+}
